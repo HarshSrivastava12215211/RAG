@@ -9,7 +9,7 @@ def calculator_tool(query: str) -> str:
 def dictionary_tool(query: str) -> str:
     import requests
     term = query.split("define", 1)[-1].strip()
-    response = requests.get(f"https://api.dictionaryapi.dev/api/v2/entries/en/{term}")
+    response = requests.get(f"https://api.dictionaryapi.dev/api/v2/entries/en/{term}", timeout=5)
     if response.status_code == 200:
         meaning = response.json()[0]["meanings"][0]["definitions"][0]["definition"]
         return f"{term}: {meaning}"
