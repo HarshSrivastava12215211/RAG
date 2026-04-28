@@ -1,8 +1,10 @@
 from tools import calculator_tool, dictionary_tool
 from llm import rag_pipeline
 import logging
+import os
 
 # Set up logging
+os.makedirs("logs", exist_ok=True)
 logging.basicConfig(filename="logs/agent.log", level=logging.INFO)
 
 def agent_router(query: str) -> str:
